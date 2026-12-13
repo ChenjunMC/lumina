@@ -1,0 +1,51 @@
+{
+  "key.category.lumina.main": "微光辅助",
+  "key.categories.lumina.main": "微光辅助",
+
+  "key.lumina.hud": "开关信息面板",
+  "key.lumina.fullbright": "开关全亮模式",
+  "key.lumina.zoom": "缩放（按住）",
+  "key.lumina.copy_coords": "复制坐标",
+  "key.lumina.config": "打开设置",
+
+  "lumina.config.title": "Lumina 设置",
+  "lumina.config.entry": "%s：%s",
+  "lumina.config.hud": "信息面板",
+  "lumina.config.background": "面板背景",
+  "lumina.config.coords": "坐标",
+  "lumina.config.facing": "朝向",
+  "lumina.config.biome": "生物群系",
+  "lumina.config.dimension": "维度",
+  "lumina.config.fps": "帧率",
+  "lumina.config.ping": "延迟",
+  "lumina.config.light": "光照等级",
+  "lumina.config.fullbright": "全亮模式",
+  "lumina.config.smooth_zoom": "平滑缩放",
+  "lumina.config.auto_sprint": "自动疾跑",
+  "lumina.config.zoom": "缩放倍数：%s",
+  "lumina.config.corner": "面板位置：%s",
+
+  "lumina.state.on": "开",
+  "lumina.state.off": "关",
+
+  "lumina.corner.top_left": "左上",
+  "lumina.corner.top_right": "右上",
+  "lumina.corner.bottom_left": "左下",
+  "lumina.corner.bottom_right": "右下",
+
+  "lumina.hud.xyz": "坐标",
+  "lumina.hud.facing": "朝向",
+  "lumina.hud.biome": "群系",
+  "lumina.hud.dimension": "维度",
+  "lumina.hud.fps": "帧率",
+  "lumina.hud.ping": "延迟",
+  "lumina.hud.day": "天数",
+  "lumina.hud.light": "光照",
+  "lumina.hud.speed": "速度",
+
+  "lumina.msg.hud": "信息面板：%s",
+  "lumina.msg.fullbright": "全亮模式：%s",
+  "lumina.msg.copied": "已复制：%s",
+
+  "lumina.option.fullbright": "全亮亮度"
+}

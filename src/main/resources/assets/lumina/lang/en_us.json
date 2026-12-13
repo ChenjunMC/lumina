@@ -1,0 +1,51 @@
+{
+  "key.category.lumina.main": "Lumina",
+  "key.categories.lumina.main": "Lumina",
+
+  "key.lumina.hud": "Toggle info HUD",
+  "key.lumina.fullbright": "Toggle fullbright",
+  "key.lumina.zoom": "Zoom (hold)",
+  "key.lumina.copy_coords": "Copy coordinates",
+  "key.lumina.config": "Open settings",
+
+  "lumina.config.title": "Lumina Settings",
+  "lumina.config.entry": "%s: %s",
+  "lumina.config.hud": "Info HUD",
+  "lumina.config.background": "Panel background",
+  "lumina.config.coords": "Coordinates",
+  "lumina.config.facing": "Facing",
+  "lumina.config.biome": "Biome",
+  "lumina.config.dimension": "Dimension",
+  "lumina.config.fps": "FPS",
+  "lumina.config.ping": "Ping",
+  "lumina.config.light": "Light level",
+  "lumina.config.fullbright": "Fullbright",
+  "lumina.config.smooth_zoom": "Smooth zoom",
+  "lumina.config.auto_sprint": "Auto sprint",
+  "lumina.config.zoom": "Zoom: %s",
+  "lumina.config.corner": "HUD position: %s",
+
+  "lumina.state.on": "ON",
+  "lumina.state.off": "OFF",
+
+  "lumina.corner.top_left": "top left",
+  "lumina.corner.top_right": "top right",
+  "lumina.corner.bottom_left": "bottom left",
+  "lumina.corner.bottom_right": "bottom right",
+
+  "lumina.hud.xyz": "XYZ",
+  "lumina.hud.facing": "Facing",
+  "lumina.hud.biome": "Biome",
+  "lumina.hud.dimension": "Dim",
+  "lumina.hud.fps": "FPS",
+  "lumina.hud.ping": "Ping",
+  "lumina.hud.day": "Day",
+  "lumina.hud.light": "Light",
+  "lumina.hud.speed": "Speed",
+
+  "lumina.msg.hud": "Info HUD: %s",
+  "lumina.msg.fullbright": "Fullbright: %s",
+  "lumina.msg.copied": "Copied: %s",
+
+  "lumina.option.fullbright": "Fullbright brightness"
+}

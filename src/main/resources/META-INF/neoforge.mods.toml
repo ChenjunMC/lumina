@@ -20,6 +20,9 @@ Features:
 logoFile = "icon.png"
 displayTest = "IGNORE_ALL_VERSION"
 
+[[mixins]]
+config = "lumina.mixins.json"
+
 [[dependencies.lumina]]
 modId = "neoforge"
 type = "required"
