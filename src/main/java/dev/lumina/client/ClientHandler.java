@@ -95,7 +95,7 @@ public final class ClientHandler {
             text = "/tp @s " + coords;
         }
         if (config.copyWithDimension && minecraft.level != null) {
-            text = minecraft.level.dimension().location() + " " + text;
+            text = minecraft.level.dimension().identifier() + " " + text;
         }
 
         minecraft.keyboardHandler.setClipboard(text);

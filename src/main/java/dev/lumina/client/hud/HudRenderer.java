@@ -111,13 +111,13 @@ public final class HudRenderer {
 
         if (config.showBiome) {
             String biome = minecraft.level.getBiome(player.blockPosition()).unwrapKey()
-                    .map(key -> prettify(key.location().getPath()))
+                    .map(key -> prettify(key.identifier().getPath()))
                     .orElse("?");
             lines.add(new Line(label("biome"), biome));
         }
 
         if (config.showDimension && minecraft.level != null) {
-            lines.add(new Line(label("dimension"), prettify(minecraft.level.dimension().location().getPath())));
+            lines.add(new Line(label("dimension"), prettify(minecraft.level.dimension().identifier().getPath())));
         }
 
         if (config.showFps) {

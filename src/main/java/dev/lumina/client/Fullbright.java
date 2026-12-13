@@ -3,9 +3,13 @@ package dev.lumina.client;
 import com.mojang.serialization.Codec;
 import dev.lumina.config.LuminaConfig;
 import net.minecraft.client.OptionInstance;
+import net.minecraft.client.Options;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.network.chat.Component;
 
 import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Function;
 
 /**
  * Fullbright.
@@ -21,17 +25,7 @@ public final class Fullbright {
             "lumina.option.fullbright",
             OptionInstance.noTooltip(),
             (caption, value) -> caption,
-            new OptionInstance.ValueSet<Double>() {
-                @Override
-                public Optional<Double> validateValue(Double value) {
-                    return Optional.of(value);
-                }
-
-                @Override
-                public Codec<Double> codec() {
-                    return Codec.DOUBLE;
-                }
-            },
+            new BrightnessValues(),
             15.0D,
             value -> {
             });
@@ -49,7 +43,28 @@ public final class Fullbright {
         LuminaConfig.save();
     }
 
-    public static Component status() {
-        return Component.translatable(isEnabled() ? "lumina.state.on" : "lumina.state.off");
+    /** Value set that accepts any double, used to smuggle gamma &gt; 1 into the light map. */
+    private static final class BrightnessValues implements OptionInstance.ValueSet<Double> {
+
+        @Override
+        public Function<OptionInstance<Double>, AbstractWidget> createButton(OptionInstance.TooltipSupplier<Double> tooltip,
+                                                                             Options options,
+                                                                             int x,
+                                                                             int y,
+                                                                             int width,
+                                                                             Consumer<Double> onValueUpdate) {
+            // Never shown in a screen, the vanilla brightness slider stays untouched.
+            return instance -> null;
+        }
+
+        @Override
+        public Optional<Double> validateValue(Double value) {
+            return Optional.of(value);
+        }
+
+        @Override
+        public Codec<Double> codec() {
+            return Codec.DOUBLE;
+        }
     }
 }
