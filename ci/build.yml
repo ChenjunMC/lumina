@@ -3,6 +3,7 @@ name: Build
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   workflow_dispatch:
 
 permissions:
@@ -27,29 +28,15 @@ jobs:
       - name: Build
         run: ./gradlew build --stacktrace --console=plain
 
-      - name: Locate dev artifacts
-        if: always()
-        run: |
-          echo "== build/moddev =="
-          find build -maxdepth 3 -type d | head -40
-          echo "== sources jars =="
-          find "$HOME/.gradle" "$PWD/build" -name "*sources*.jar" 2>/dev/null | head -20
-
       - name: Upload jar
-        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lumina-jar
           path: build/libs/*.jar
-          if-no-files-found: warn
+          if-no-files-found: error
 
-      - name: Upload decompiled sources (for API reference)
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Attach jar to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
         with:
-          name: mc-sources
-          path: |
-            build/moddev/artifacts/*.jar
-            /home/runner/.gradle/caches/**/neoform/**/*sources*.jar
-          if-no-files-found: warn
-          retention-days: 3
+          files: build/libs/*.jar
