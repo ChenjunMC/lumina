@@ -1,0 +1,35 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "lumina"
+version = "1.0.0"
+displayName = "Lumina"
+authors = "yourname"
+description = '''
+A lightweight client-side utility mod.
+
+Features:
+- Info HUD (coordinates, biome, dimension, FPS, ping, time, light level)
+- Fullbright
+- Smooth zoom
+- Auto sprint
+- Copy coordinates
+'''
+logoFile = "icon.png"
+displayTest = "IGNORE_ALL_VERSION"
+
+[[dependencies.lumina]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.11.48,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.lumina]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.11,1.21.12)"
+ordering = "NONE"
+side = "CLIENT"

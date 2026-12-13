@@ -1,0 +1,55 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: ./gradlew build --stacktrace --console=plain
+
+      - name: Locate dev artifacts
+        if: always()
+        run: |
+          echo "== build/moddev =="
+          find build -maxdepth 3 -type d | head -40
+          echo "== sources jars =="
+          find "$HOME/.gradle" "$PWD/build" -name "*sources*.jar" 2>/dev/null | head -20
+
+      - name: Upload jar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lumina-jar
+          path: build/libs/*.jar
+          if-no-files-found: warn
+
+      - name: Upload decompiled sources (for API reference)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mc-sources
+          path: |
+            build/moddev/artifacts/*.jar
+            /home/runner/.gradle/caches/**/neoform/**/*sources*.jar
+          if-no-files-found: warn
+          retention-days: 3
