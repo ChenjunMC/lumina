@@ -3,6 +3,8 @@
 轻量的 Minecraft **客户端辅助模组**：信息面板、全亮、平滑缩放、自动疾跑、坐标复制。
 不添加任何方块、物品或生物，纯客户端运行。
 
+> Fabric 版（Minecraft 1.21.11）：[ChenjunMC/lumina-fabric](https://github.com/ChenjunMC/lumina-fabric)
+
 <p align="center">
   <img src="src/main/resources/icon.png" width="96" alt="Lumina">
 </p>
