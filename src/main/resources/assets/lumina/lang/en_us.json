@@ -25,6 +25,10 @@
   "lumina.config.zoom": "Zoom: %s",
   "lumina.config.corner": "HUD position: %s",
 
+  "lumina.config.shulker_preview": "Shulker preview",
+
+  "lumina.shulker.empty": "Empty",
+
   "lumina.state.on": "ON",
   "lumina.state.off": "OFF",
 
@@ -45,7 +49,5 @@
 
   "lumina.msg.hud": "Info HUD: %s",
   "lumina.msg.fullbright": "Fullbright: %s",
-  "lumina.msg.copied": "Copied: %s",
-
-  "lumina.option.fullbright": "Fullbright brightness"
+  "lumina.msg.copied": "Copied: %s"
 }

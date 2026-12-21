@@ -2,6 +2,8 @@ package dev.lumina.client;
 
 import dev.lumina.client.gui.LuminaConfigScreen;
 import dev.lumina.client.hud.HudRenderer;
+import dev.lumina.client.shulker.ClientShulkerPreviewTooltip;
+import dev.lumina.client.shulker.ShulkerPreviewTooltip;
 import dev.lumina.config.LuminaConfig;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -9,8 +11,10 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
+import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.Locale;
 
@@ -28,6 +32,16 @@ public final class ClientHandler {
 
     public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
         Keys.register(event);
+    }
+
+    public static void onRegisterTooltipComponentFactories(RegisterClientTooltipComponentFactoriesEvent event) {
+        event.register(ShulkerPreviewTooltip.class, ClientShulkerPreviewTooltip::new);
+    }
+
+    public static void onItemTooltip(ItemTooltipEvent event) {
+        if (ShulkerPreviewTooltip.isShulkerBox(event.getItemStack())) {
+            ShulkerPreviewTooltip.stripVanillaLines(event.getToolTip());
+        }
     }
 
     public static void onComputeFovModifier(ComputeFovModifierEvent event) {

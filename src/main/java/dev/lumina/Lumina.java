@@ -21,12 +21,14 @@ public final class Lumina {
     public Lumina(IEventBus modBus) {
         LuminaConfig.load();
 
-        // Mod bus: key bindings
+        // Mod bus: key bindings and tooltip component factories
         modBus.addListener(ClientHandler::onRegisterKeyMappings);
+        modBus.addListener(ClientHandler::onRegisterTooltipComponentFactories);
 
         // Game bus: per tick logic, FOV (zoom) and HUD rendering
         NeoForge.EVENT_BUS.addListener(ClientHandler::onClientTick);
         NeoForge.EVENT_BUS.addListener(ClientHandler::onComputeFovModifier);
         NeoForge.EVENT_BUS.addListener(ClientHandler::onRenderGuiPost);
+        NeoForge.EVENT_BUS.addListener(ClientHandler::onItemTooltip);
     }
 }

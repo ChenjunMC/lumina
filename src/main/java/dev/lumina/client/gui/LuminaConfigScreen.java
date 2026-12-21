@@ -19,7 +19,7 @@ import java.util.function.Consumer;
 public class LuminaConfigScreen extends Screen {
 
     private static final int PANEL_WIDTH = 300;
-    private static final int PANEL_HEIGHT = 226;
+    private static final int PANEL_HEIGHT = 252;
     private static final int MARGIN = 4;
     private static final int GAP = 4;
     private static final int ROW = 22;
@@ -56,6 +56,7 @@ public class LuminaConfigScreen extends Screen {
         addToggle(left, top + ROW * 3, "lumina.config.facing", () -> config.showDirection, value -> config.showDirection = value);
         addToggle(left, top + ROW * 4, "lumina.config.biome", () -> config.showBiome, value -> config.showBiome = value);
         addToggle(left, top + ROW * 5, "lumina.config.dimension", () -> config.showDimension, value -> config.showDimension = value);
+        addToggle(left, top + ROW * 6, "lumina.config.shulker_preview", () -> config.shulkerPreview, value -> config.shulkerPreview = value);
 
         // Column 2
         addToggle(right, top, "lumina.config.fps", () -> config.showFps, value -> config.showFps = value);
@@ -65,7 +66,7 @@ public class LuminaConfigScreen extends Screen {
         addToggle(right, top + ROW * 4, "lumina.config.smooth_zoom", () -> config.smoothZoom, value -> config.smoothZoom = value);
         addToggle(right, top + ROW * 5, "lumina.config.auto_sprint", () -> config.autoSprint, value -> config.autoSprint = value);
 
-        int footerY = top + ROW * 6 + GAP;
+        int footerY = top + ROW * 7 + GAP;
         int footerWidth = PANEL_WIDTH - MARGIN * 2;
 
         this.addRenderableWidget(Button.builder(zoomLabel(config), button -> {
@@ -125,7 +126,7 @@ public class LuminaConfigScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         graphics.drawCenteredString(this.font, this.title, this.panelX + PANEL_WIDTH / 2, this.panelY + 7, 0xFFFFFFFF);
-        graphics.drawString(this.font, "v1.0.0", this.panelX + PANEL_WIDTH - 26, this.panelY + 7, 0xFF64748B, false);
+        graphics.drawString(this.font, "v1.1.0", this.panelX + PANEL_WIDTH - 26, this.panelY + 7, 0xFF64748B, false);
     }
 
     @Override

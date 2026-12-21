@@ -25,6 +25,10 @@
   "lumina.config.zoom": "缩放倍数：%s",
   "lumina.config.corner": "面板位置：%s",
 
+  "lumina.config.shulker_preview": "潜影盒预览",
+
+  "lumina.shulker.empty": "空",
+
   "lumina.state.on": "开",
   "lumina.state.off": "关",
 
@@ -45,7 +49,5 @@
 
   "lumina.msg.hud": "信息面板：%s",
   "lumina.msg.fullbright": "全亮模式：%s",
-  "lumina.msg.copied": "已复制：%s",
-
-  "lumina.option.fullbright": "全亮亮度"
+  "lumina.msg.copied": "已复制：%s"
 }

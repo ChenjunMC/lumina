@@ -4,6 +4,7 @@
   "package": "dev.lumina.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "ItemStackMixin",
     "LightTextureMixin"
   ],
   "injectors": {

@@ -4,7 +4,7 @@ license = "MIT"
 
 [[mods]]
 modId = "lumina"
-version = "1.0.0"
+version = "1.1.0"
 displayName = "Lumina"
 authors = "yourname"
 description = '''
@@ -16,6 +16,7 @@ Features:
 - Smooth zoom
 - Auto sprint
 - Copy coordinates
+- Shulker box preview
 '''
 logoFile = "icon.png"
 displayTest = "IGNORE_ALL_VERSION"

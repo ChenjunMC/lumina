@@ -97,6 +97,7 @@ public final class LuminaConfig {
         public boolean autoSprint = false;
 
         // Misc
+        public boolean shulkerPreview = true;
         public boolean copyAsTpCommand = false;
         public boolean copyWithDimension = false;
     }
